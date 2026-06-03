@@ -1,0 +1,122 @@
+.video-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+#myVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* Estilos para la tabla */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 6px;
+    text-align: center;
+    border-bottom: 1px solid #ccc;
+    font-size: 12px; /* Tamaño de fuente reducido */
+}
+
+/* Estilos para el encabezado de la tabla */
+th {
+    background-color: #f2f2f2;
+    font-size: 14px; /* Tamaño de fuente para el encabezado */
+}
+
+/* Estilos para los botones */
+.custom-button {
+    display: inline-block;
+    padding: 4px 10px; /* Relleno reducido aún más */
+    background-color: #4CAF50;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    border-radius: 4px; /* Bordes más suaves */
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-size: 10px; /* Tamaño de fuente más pequeño */
+}
+
+.custom-button:hover {
+    background-color: #45a049;
+}
+
+/* Estilos para el contenedor de botón */
+.button-container {
+    display: flex;
+    justify-content: center;
+    padding-top: 10px; /* Espaciado superior para separar del contenido */
+}
+
+/* Estilos para la tarjeta */
+ion-card {
+    margin-bottom: 20px; /* Espaciado inferior entre las tarjetas */
+}
+
+/* Estilos para el botón flotante */
+ion-fab {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100; /* Asegura que el botón flotante esté por encima de otros elementos */
+}
+
+ion-fab-button {
+    --background: #FFC107; /* Color del botón */
+    --color: white; /* Color del icono */
+}
+
+.images-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    flex-wrap: wrap; /* Permite que los elementos se envuelvan en pantallas pequeñas */
+  }
+
+  .image-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    margin: 100px; /* Añade un poco de margen entre los enlaces */
+  }
+  
+  .image {
+    width: 200px; /* Aumenta el tamaño de las imágenes */
+    height: 200px; /* Aumenta el tamaño de las imágenes */
+    object-fit: cover; /* Asegura que las imágenes mantengan su proporción */
+    border-radius: 8px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .image:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .image-link span {
+    margin-top: 10px;
+    font-size: 18px; /* Aumenta el tamaño del texto */
+    font-weight: 500;
+  }
+
+  /* Estilos adicionales para pantallas pequeñas */
+  @media (max-width: 600px) {
+    .image-link {
+      margin: 10px 0; /* Ajusta los márgenes en pantallas pequeñas */
+    }
+  }
+ 

@@ -1,0 +1,76 @@
+ion-header {
+    --ion-background-color: rgb(232, 125, 18); /* Cambia el color de fondo del encabezado a naranja */
+}
+
+ion-header ion-title {
+    color: white; /* Cambia el color del texto del título del encabezado a blanco */
+}
+ion-header ion-title {
+    color: white; /* Cambia el color del texto a blanco */
+    font-weight: bold; /* Aplica negrita */
+    font-family: Arial, sans-serif; /* Cambia el tipo de letra */
+}
+
+
+/* Estilo para el video de fondo */
+.video-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+#myVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Estilo para centrar el contenido */
+.d-flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 90%;
+}
+
+.centered-container {
+    margin-top: 50px; /* Ajusta el margen superior para centrar la tarjeta más abajo */
+}
+
+.centered-card {
+    background-color: rgba(255, 255, 255, 0.5); /* Color de fondo con transparencia */
+    padding: 20px; /* Añade algo de relleno dentro de la tarjeta */
+    border-radius: 10px; /* Bordes redondeados */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra para dar algo de profundidad */
+}
+
+/* Estilo para centrar el título en el header */
+.centered-header::ng-deep .header-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 2em; /* Puedes ajustar el tamaño de la fuente según sea necesario */
+    text-align: center;
+}
+
+/* Estilo para el texto PARKAPP y el logo */
+.parkapp-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 150px; /* Ajusta la altura según sea necesario */
+    margin-top: 20px; /* Ajusta el margen superior según sea necesario */
+}
+
+.parkapp-title {
+    font-weight: bold;
+    font-size: 3em; /* Ajusta el tamaño de la fuente según sea necesario */
+    color: rgb(9, 0, 71); /* Cambiamos el color a negro */
+    text-align: center;
+    margin: 0;
+}

@@ -1,0 +1,87 @@
+// Define your primary color
+.video-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+#myVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+$orange: #010212;
+
+ion-header {
+  --background: $orange;
+
+  ion-toolbar {
+    --background: $orange;
+    --color: #fff;
+
+    ion-title {
+      display: flex;
+      align-items: center;
+      color: #fff;
+
+      .header-logo {
+        width: 150px; /* Ajusta el tamaño del logo según lo necesites */
+        height: auto;
+      }
+      .header-title {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }      
+    }
+  }
+}
+
+ion-content {
+  ion-header[collapse="condense"] {
+    ion-toolbar {
+      --background: lighten($orange, 10%);
+      ion-title {
+        --color: #fff;
+      }
+    }
+  }
+
+  ion-card {
+    margin: 15px;
+    border: 1px solid lighten($orange, 20%);
+    border-radius: 0; /* Bordes cuadrados */
+    
+    ion-card-header {
+      background-color: lighten($orange, 30%);
+      ion-card-title {
+        color: $orange;
+        font-weight: bold;
+      }
+    }
+
+    ion-card-content {
+      text-align: justify; /* Alinea el texto justificado dentro de la card */
+      p {
+        color: #333;
+      }
+    }
+  }
+}
+/* Estilos CSS para justificar el texto dentro de las cards */
+
+ion-card-content {
+  text-align: justify; /* Alinea el texto justificado dentro de la card */
+}
+
+ion-buttons {
+  ion-menu-button {
+    color: $orange;
+  }
+}
+

@@ -1,0 +1,21 @@
+<app-header [showMenu]="true" title="Gráfica"></app-header>
+
+
+<ion-content class="grafica-content">
+    <div class="video-background">
+    <video autoplay muted loop id="myVideo" preload="auto" playsinline>
+        <source src="\assets\icon\3757057-uhd_3840_2160_24fps.mp4" type="video/mp4">
+        <!-- Ruta corregida-->
+    </video>
+</div>
+
+
+  <h1 class="grafica-title"></h1>
+  <div class="grafica-container">
+    <canvas id="graficaBarras" class="grafica-canvas"></canvas>
+  </div>
+  <div class="grafica-container">
+    <canvas id="graficaPastel" class="grafica-canvas"></canvas>
+  </div>
+</ion-content>
+

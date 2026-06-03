@@ -1,54 +1,74 @@
-<app-header title="Login"></app-header>
+<ion-header class="primary">
+    <ion-toolbar>
+        <!-- Centra la imagen -->
+        <ion-title class="ion-text-center">
+            <img src="https://lh3.googleusercontent.com/proxy/7p19TBRVG8DIAqghJ7wQ9T6HTmd-cPnlbyAVrlZjE1Mp32zS3bEy9_2VCD2AzxGIRg9VLkbjigR2HS7J1OD4wQscKGI7GQEQfQ" alt="Logo" height="100">
+        </ion-title>
+    </ion-toolbar>
+    <!-- Título del encabezado -->
+    <ion-toolbar>
+        <ion-title class="ion-text-center" style="font-family: 'Arial', sans-serif;">¡Bienvenidos al Parqueo de la Universidad Luterana Salvadoreña, donde encontrarás tu espacio seguro para estacionar!</ion-title>
+    </ion-toolbar>
+</ion-header>
+
 <ion-content>
-
-    <div class="d-flex-center">
-        <form [formGroup]="form" class="auth-form" (ngSubmit)="submit()" (keypress.enter)="submit()">
-
-            <app-logo></app-logo>
-
-            <!---========= Email =========-->
-
-            <app-custom-input
-            autocomplete="email"
-            icon="mail-outline"
-            [control]="form.controls.email"
-            type="email"
-            label="Correo"
-            ></app-custom-input>
-
-            <div class="validators" *ngIf="form.controls.email.errors && form.controls.email.touched">
-                <div *ngIf="form.controls.email.errors?.['required']">El correo es requerido</div>
-                <div *ngIf="form.controls.email.errors?.['email']">Ingrese un correo valido</div>
-            </div>
-
-            <!---========= Password =========-->
-
-            <app-custom-input
-            [control]="form.controls.password"
-            icon="lock-closed-outline"
-            type="password"
-            label="Contraseña"
-            ></app-custom-input>
-
-            <div class="validators" *ngIf="form.controls.password.errors && form.controls.password.touched">
-                <div *ngIf="form.controls.password.errors?.['required']">La contraseña es requerido</div>
-            </div>
-
-            <p routerLink="forgot-password" class="ion-text-end">¿Olvidaste tu contraseña?</p>
-
-            <ion-button expand="block" mode="ios" color="success" class="submit" type="submit" [disabled]="form.invalid">
-                Ingresar
-                <ion-icon slot="end" name="log-in-outline"></ion-icon>
-            </ion-button>
-
-            <ion-button class="ion-margin-top" color="success" routerLink="sign-up" expand="block" mode="ios" fill="outline">
-                Registrate
-                <ion-icon slot="end" name="person-add-outline"></ion-icon>
-            </ion-button>
-
-
-        </form>
+    <div class="video-background">
+        <video autoplay muted loop id="myVideo" preload="auto" playsinline>
+            <source src="/assets/icon/3858833-uhd_3840_2160_24fps.mp4" type="video/mp4">
+            <!-- Ruta corregida-->
+        </video>
     </div>
 
+    <div class="d-flex-center centered-container">
+        <div class="centered-card">
+            <div class="parkapp-container">
+                <h1 class="parkapp-title" style="font-family: 'Arial', sans-serif; font-weight: bold;">ParkULS</h1>
+                <p style="font-size: small; text-align: center; color: #666;">Ingresa como administrador para acceder a las herramientas de gestión y control del sistema.</p>
+            </div>
 
+            <form [formGroup]="form" class="auth-form" (ngSubmit)="submit()" (keypress.enter)="submit()">
+
+                <!---========= Email =========-->
+
+                <app-custom-input
+                autocomplete="email"
+                icon="mail-outline"
+                [control]="form.controls.email"
+                type="email"
+                label="Correo"
+                ></app-custom-input>
+
+                <div class="validators" *ngIf="form.controls.email.errors && form.controls.email.touched">
+                    <div *ngIf="form.controls.email.errors?.['required']">El correo es requerido</div>
+                    <div *ngIf="form.controls.email.errors?.['email']">Ingrese un correo válido</div>
+                </div>
+
+                <!---========= Password =========-->
+
+                <app-custom-input
+                [control]="form.controls.password"
+                icon="lock-closed-outline"
+                type="password"
+                label="Contraseña"
+                ></app-custom-input>
+
+                <div class="validators" *ngIf="form.controls.password.errors && form.controls.password.touched">
+                    <div *ngIf="form.controls.password.errors?.['required']">La contraseña es requerida</div>
+                </div>
+
+                <p routerLink="forgot-password" class="ion-text-end">¿Olvidaste tu contraseña?</p>
+
+                <ion-button expand="block" mode="ios" color="success" class="submit" type="submit" [disabled]="form.invalid">
+                    Ingresar
+                    <ion-icon slot="end" name="log-in-outline"></ion-icon>
+                </ion-button>
+
+                <ion-button class="ion-margin-top" color="success" routerLink="sign-up" expand="block" mode="ios" fill="outline">
+                    Registrate
+                    <ion-icon slot="end" name="person-add-outline"></ion-icon>
+                </ion-button>
+
+            </form>
+        </div>
+    </div>
 </ion-content>

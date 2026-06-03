@@ -13,7 +13,14 @@ export class MainPage implements OnInit {
 
   pages = [
     { title: 'Inicio', url: '/main/home', icon: 'home-outline'},
-    { title: 'perfil', url: '/main/profile', icon: 'person-outline'}
+    { title: 'Registro', url: '/main/registro', icon: 'person-outline'},
+    { title: 'Gráfica', url: '/main/grafica', icon: 'analytics-outline'},
+    { title: 'Información', url: '/main/informacion-uls', icon: 'information-circle-outline'},
+    { title: 'Costos', url: '/main/costos', icon: 'cash-outline'},
+    
+    { title: 'Entrada', url: '/main/entrada', icon: 'car-sport-outline'},
+    { title: 'Salida', url: '/main/salida', icon: 'car-outline'},
+    { title: 'Reporte', url: '/main/reporte', icon: 'reader-outline'}
   ]
 
   router = inject(Router);

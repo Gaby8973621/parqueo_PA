@@ -1,0 +1,68 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title class="header-title">
+      <img src="https://lh3.googleusercontent.com/proxy/7p19TBRVG8DIAqghJ7wQ9T6HTmd-cPnlbyAVrlZjE1Mp32zS3bEy9_2VCD2AzxGIRg9VLkbjigR2HS7J1OD4wQscKGI7GQEQfQ" alt="Logo" height="100">
+      NOSOTROS
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="video-background">
+    <video autoplay muted loop id="myVideo" preload="auto" playsinline>
+      <source src="\assets\icon\3757057-uhd_3840_2160_24fps.mp4" type="video/mp4">
+      <!-- Ruta corregida-->
+    </video>
+  </div>
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Profile</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-grid>
+    <ion-row>
+      <ion-col size-md="6">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>Misión</ion-card-title>
+          </ion-card-header>
+          <ion-card-content style="text-align: justify; font-size: 20px;">
+            <p>
+              La Universidad Luterana Salvadoreña, es una institución 
+              que ofrece una educación superior de calidad a todos 
+              los sectores de la sociedad, poniendo especial énfasis 
+              en los más vulnerables.
+              Basándose en un modelo participativo y cumpliendo con 
+              sus funciones básicas: docencia,
+              investigación, proyección social e internacionalización, 
+              contribuye al desarrollo social, político y económico sustentable del país.
+
+            </p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col size-md="6">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>Visión</ion-card-title>
+          </ion-card-header>
+          <ion-card-content style="text-align: justify; font-size: 20px;">
+            <p>
+              Ser una institución con altos estándares de calidad,
+              capaz de responder a través de sus funciones básicas
+              a los retos emergentes de la sociedad,
+              formando profesionales con capacidad técnico-científica, 
+              con vocación de servicio y principios morales sólidos, 
+              proactivos, dinámicos, que se interesen por aportar
+              en la construcción de una sociedad más justa.
+            </p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

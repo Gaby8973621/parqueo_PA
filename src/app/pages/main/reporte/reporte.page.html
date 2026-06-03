@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Reporte de Totales por Parqueo</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content padding>
+  <!-- Botón para generar el reporte PDF -->
+  <ion-item>
+    <ion-button expand="block" color="success" (click)="generarReportePDF()">Generar Reporte PDF</ion-button>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Filtrar por Parqueo</ion-label>
+    <ion-select [(ngModel)]="filtroParque" (ionChange)="aplicarFiltro()">
+      <ion-select-option *ngFor="let parque of objectKeys(totalesPorParque)">{{ parque }}</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <ion-row>
+    <ion-col size="6">
+      <ion-item>
+        <ion-label position="stacked">Fecha de Inicio</ion-label>
+        <ion-datetime displayFormat="YYYY-MM-DD" [(ngModel)]="filtroFechaInicio" (ionChange)="aplicarFiltro()"></ion-datetime>
+      </ion-item>
+    </ion-col>
+    <ion-col size="6">
+      <ion-item>
+        <ion-label position="stacked">Fecha de Fin</ion-label>
+        <ion-datetime displayFormat="YYYY-MM-DD" [(ngModel)]="filtroFechaFin" (ionChange)="aplicarFiltro()"></ion-datetime>
+      </ion-item>
+    </ion-col>
+  </ion-row>
+
+  <ion-list>
+    <ion-item *ngFor="let parque of objectKeys(totalesPorParque)">
+      <ion-label>
+        <h2>{{ parque }}</h2>
+        <p>Total: {{ totalesPorParque[parque] | currency }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+  
+  <!-- Total General -->
+  <ion-item>
+    <ion-label>
+      <h2 class="total-label">Total General</h2>
+      <p class="total-value">{{ sumarioTotal | currency }}</p>
+    </ion-label>
+  </ion-item>
+</ion-content>

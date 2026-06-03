@@ -3,13 +3,12 @@ import { AngularFirestore, AngularFirestoreCollection } from '@angular/fire/comp
 import { UtilsService } from 'src/app/services/utils.service';
 
 interface Parqueo {
-  idCliente: number; // Agregado el campo idCliente
+  idCliente: number;
   nombre: string;
   codigoIngreso: string;
   colorAutomovil: string;
   numeroPlaca: number;
-  horaEntrada: string;
-  horaSalida: string;
+  seleccionParqueo: string;
 }
 
 @Component({
@@ -17,19 +16,18 @@ interface Parqueo {
   templateUrl: './add-update-parqueousuario.component.html',
   styleUrls: ['./add-update-parqueousuario.component.scss'],
 })
-export class AddUpdateParqueousuarioComponent{
-
-  idCliente: number; // Añadido el campo idCliente
+export class AddUpdateParqueousuarioComponent {
+  idCliente: number;
   nombre: string;
   codigoIngreso: string;
   colorAutomovil: string;
   numeroPlaca: number;
-  horaEntrada: string;
-  horaSalida: string;
+  seleccionParqueo: string;
+
   parqueosCollection: AngularFirestoreCollection<Parqueo>;
   usuarios: Parqueo[];
 
-  //Para llamar a la modal
+  // Para llamar a la modal
   utilsSvc = inject(UtilsService);
 
   constructor(private firestore: AngularFirestore) {
@@ -39,29 +37,27 @@ export class AddUpdateParqueousuarioComponent{
     });
   }
 
-    guardarDatos() {
-      // Guardar datos en Firestore
-      this.parqueosCollection.add({
-        idCliente: this.idCliente,
-        nombre: this.nombre,
-        codigoIngreso: this.codigoIngreso,
-        colorAutomovil: this.colorAutomovil,
-        numeroPlaca: this.numeroPlaca,
-        horaEntrada: this.horaEntrada,
-        horaSalida: this.horaSalida
-      }).then(() => {
-        alert('Datos guardados correctamente en Firestore');
-        // Limpiar los campos del formulario después de guardar los datos
-        this.idCliente = null;
-        this.nombre = '';
-        this.codigoIngreso = '';
-        this.colorAutomovil = '';
-        this.numeroPlaca = null;
-        this.horaEntrada = '';
-        this.horaSalida = '';
-      }).catch(error => {
-        alert('Error al guardar los datos en Firestore: ' + error);
-      });
+  guardarDatos() {
+    // Guardar datos en Firestore
+    this.parqueosCollection.add({
+      idCliente: this.idCliente,
+      nombre: this.nombre,
+      codigoIngreso: this.codigoIngreso,
+      colorAutomovil: this.colorAutomovil,
+      numeroPlaca: this.numeroPlaca,
+      seleccionParqueo: this.seleccionParqueo
+    }).then(() => {
+      alert('Datos guardados correctamente en Firestore');
+      // Limpiar los campos del formulario después de guardar los datos
+      this.idCliente = null;
+      this.nombre = '';
+      this.codigoIngreso = '';
+      this.colorAutomovil = '';
+      this.numeroPlaca = null;
+      this.seleccionParqueo = '';
+    }).catch(error => {
+      alert('Error al guardar los datos en Firestore: ' + error);
+    });
   }
 
   eliminarUsuario(usuario: Parqueo) {
@@ -82,5 +78,4 @@ export class AddUpdateParqueousuarioComponent{
         console.error('Error al buscar usuario:', error);
       });
   }
-
 }

@@ -1,37 +1,27 @@
-<app-header title="Inicio"></app-header>
+<app-header [showMenu]="true" title="Inicio"></app-header>
 
-<ion-content>
-  <!-- Mostrar los datos guardados -->
-  <ion-card>
-    <ion-card-header>
-      Datos Guardados
-    </ion-card-header>
-    <ion-card-content>
-      <ion-list>
-        <!-- Iterar sobre los usuarios y mostrar sus datos -->
-        <ion-item *ngFor="let usuario of usuarios">
-          <ion-label>ID Cliente: {{ usuario.idCliente }}</ion-label>
-          <ion-label>Nombre: {{ usuario.nombre }}</ion-label>
-          <ion-label>Código de Ingreso: {{ usuario.codigoIngreso }}</ion-label>
-          <ion-label>Color del Automóvil: {{ usuario.colorAutomovil }}</ion-label>
-          <ion-label>Número de Placa: {{ usuario.numeroPlaca }}</ion-label>
-          <ion-label>Hora de Entrada: {{ usuario.horaEntrada }}</ion-label>
-          <ion-label>Hora de Salida: {{ usuario.horaSalida }}</ion-label>
-          <!-- Botón para eliminar el usuario -->
-          <ion-button color="danger" (click)="eliminarUsuario(usuario)">Eliminar</ion-button>
-        </ion-item>
-      </ion-list>
-    </ion-card-content>
-  </ion-card>
-
-  <!-- Botón para generar reporte PDF -->
-  <ion-button expand="block" (click)="generarReportePDF()">Generar Reporte PDF</ion-button>
-
-  <!-- Nuevo usuario parqueo -->
-  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
-    <ion-fab-button color="warning" (click)="addUpdateparqueoUsuario()">
-      <ion-icon name="add"></ion-icon>
-    </ion-fab-button>
-  </ion-fab>
-
+<ion-content id="main-content" class="ion-padding">
+  <h1></h1>
+  <div class="video-background">
+    <video autoplay muted loop id="myVideo" preload="auto" playsinline>
+        <source src="\assets\icon\5972198-uhd_3840_2160_25fps.mp4" type="video/mp4">
+        <!-- Ruta corregida-->
+    </video>
+</div>
+  <!-- Sección de Imágenes con Enlaces -->
+  <div class="images-section">
+    <a href="/main/registro" target="_self" class="image-link">
+      <img src="https://th.bing.com/th/id/R.8096ab311f0696f173a42f50f5bf214c?rik=HTCO2r%2faj6E25Q&pid=ImgRaw&r=0" alt="Registro" class="image">
+      <span>Registro</span>
+    </a>
+    <a href="/main/grafica" target="_self" class="image-link">
+      <img src="https://th.bing.com/th/id/R.d7d83e170932520d2b684ff7a702103f?rik=yYanK5xcC8ni6A&pid=ImgRaw&r=0" alt="Gráfica" class="image">
+      <span>Gráfica</span>
+    </a>
+    <a href="/main/costos" target="_self" class="image-link">
+      <img src="https://cdn-icons-png.flaticon.com/512/6078/6078761.png" alt="Costos" class="image">
+      <span>Costos</span>
+    </a>
+  </div>
 </ion-content>
+

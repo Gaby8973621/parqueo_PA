@@ -14,12 +14,44 @@ const routes: Routes = [
           import('./home/home.module').then((m) => m.HomePageModule),
       },
       {
-        path: 'profile',
-        loadChildren: () =>
-          import('./profile/profile.module').then((m) => m.ProfilePageModule),
+        path: 'registro',
+        loadChildren: () => import('./registro/registro.module').then( m => m.RegistroPageModule)
       },
+      {
+        path: 'grafica',
+        loadChildren: () => import('./grafica/grafica.module').then( m => m.GraficaPageModule)
+      },
+      {
+        path: 'informacion-uls',
+        loadChildren: () => import('./informacion-uls/informacion-uls.module').then( m => m.InformacionULSPageModule)
+      },
+      {
+        path: 'costos',
+        loadChildren: () => import('./costos/costos.module').then( m => m.CostosPageModule)
+      },
+      {
+        path: 'entrada',
+        loadChildren: () => import('./entrada/entrada.module').then( m => m.EntradaPageModule)
+      },
+      {
+        path: 'salida',
+        loadChildren: () => import('./salida/salida.module').then( m => m.SalidaPageModule)
+      },
+      {
+        path: 'reporte',
+        loadChildren: () => import('./reporte/reporte.module').then( m => m.ReportePageModule)
+      },
+      {
+        path: '',
+        redirectTo: 'home',
+        pathMatch: 'full'
+      }
     ],
   },
+  {
+    path: 'reporte',
+    loadChildren: () => import('./reporte/reporte.module').then( m => m.ReportePageModule)
+  }
 ];
 
 @NgModule({

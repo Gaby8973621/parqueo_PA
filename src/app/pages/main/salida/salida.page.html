@@ -1,0 +1,123 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/main/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Registro de Parqueo de Salida</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-title class="ion-text-center">
+      <img src="https://lh3.googleusercontent.com/proxy/7p19TBRVG8DIAqghJ7wQ9T6HTmd-cPnlbyAVrlZjE1Mp32zS3bEy9_2VCD2AzxGIRg9VLkbjigR2HS7J1OD4wQscKGI7GQEQfQ" alt="Logo" height="100">
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" id="main-content">
+  <div class="video-background">
+    <video autoplay muted loop id="myVideo" preload="auto" playsinline>
+      <source src="/assets/icon/3757057-uhd_3840_2160_24fps.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="content-overlay">
+    <ion-grid>
+      <ion-row>
+        <ion-col size="12">
+          <ion-card>
+            <ion-card-content class="ion-text-center">
+              <form (submit)="onSubmit()">
+                <ion-item>
+                  <ion-label position="floating">ID Cliente</ion-label>
+                  <ion-input [(ngModel)]="nuevoRegistro.id_cliente" name="id_cliente" type="number"></ion-input>
+                </ion-item>
+                <ion-item>
+                  <ion-label position="floating">Fecha</ion-label>
+                  <ion-input [(ngModel)]="nuevoRegistro.fecha" name="fecha" type="date"></ion-input>
+                </ion-item>
+                <ion-item>
+                  <ion-label position="floating">Nombre</ion-label>
+                  <ion-input [(ngModel)]="nuevoRegistro.nombre" name="nombre" type="text"></ion-input>
+                </ion-item>
+                <ion-item>
+                  <ion-label position="floating">Código de Ingreso</ion-label>
+                  <ion-input [(ngModel)]="nuevoRegistro.codigo_ingreso" name="codigo_ingreso" type="number"></ion-input>
+                </ion-item>
+                <ion-item>
+                  <ion-label position="floating">Color del Automóvil</ion-label>
+                  <ion-input [(ngModel)]="nuevoRegistro.color_automovil" name="color_automovil" type="text"></ion-input>
+                </ion-item>
+                <ion-item>
+                  <ion-label position="floating">Número de Placa</ion-label>
+                  <ion-input [(ngModel)]="nuevoRegistro.numero_placa" name="numero_placa" type="text"></ion-input>
+                </ion-item>
+                <ion-item>
+                  <ion-label position="floating">Selección de Parqueo</ion-label>
+                  <ion-input [(ngModel)]="nuevoRegistro.seleccion_parqueo" name="seleccion_parqueo" type="text"></ion-input>
+                </ion-item>
+                <ion-item>
+                  <ion-label position="floating">Hora de Entrada</ion-label>
+                  <ion-input [(ngModel)]="nuevoRegistro.hora_entrada" name="hora_entrada" type="time"></ion-input>
+                </ion-item>
+                <ion-item>
+                  <ion-label position="floating">Hora de Salida</ion-label>
+                  <ion-input [(ngModel)]="nuevoRegistro.hora_salida" name="hora_salida" type="time"></ion-input>
+                </ion-item>
+                <ion-item>
+                  <ion-label position="floating">Precio</ion-label>
+                  <!-- Mostrar el precio con símbolo de moneda dentro del mismo input -->
+                  <ion-input [(ngModel)]="nuevoRegistro.precio" name="precio" type="text"
+                             value="{{ nuevoRegistro.precio | currency:'USD':'symbol':'1.2-2' }}"></ion-input>
+                </ion-item>
+                <ion-button expand="full" type="submit">{{ registroId ? 'Actualizar Registro' : 'Agregar Registro' }}</ion-button>
+                <ion-button *ngIf="registroId" expand="full" color="medium" (click)="clearForm()">Cancelar</ion-button>
+              </form>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col size="12">
+          <ion-card>
+            <ion-card-content class="ion-text-center">
+              <table class="ion-table">
+                <thead>
+                  <tr>
+                    <th>ID Cliente</th>
+                    <th>Fecha</th>
+                    <th>Nombre</th>
+                    <th>Código de Ingreso</th>
+                    <th>Color del Automóvil</th>
+                    <th>Número de Placa</th>
+                    <th>Selección de Parqueo</th>
+                    <th>Hora de Entrada</th>
+                    <th>Hora de Salida</th>
+                    <th>Precio</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let registro of registros">
+                    <td>{{ registro.id_cliente }}</td>
+<td>{{ registro.fecha }}</td>
+<td>{{ registro.nombre }}</td>
+<td>{{ registro.codigo_ingreso }}</td>
+<td>{{ registro.color_automovil }}</td>
+<td>{{ registro.numero_placa }}</td>
+<td>{{ registro.seleccion_parqueo }}</td>
+<td>{{ registro.hora_entrada }}</td>
+<td>{{ registro.hora_salida }}</td>
+<!-- Mostrar el precio con símbolo de moneda en la tabla -->
+<td>{{ registro.precio | currency:'USD':'symbol':'1.2-2' }}</td>
+<td>
+                      <ion-button fill="clear" (click)="editarRegistro(registro)">Editar</ion-button>
+                      <ion-button fill="clear" color="danger" (click)="eliminarRegistro(registro.id)">Eliminar</ion-button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </ion-card-content> 
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+</ion-content>

@@ -1,0 +1,44 @@
+.video-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+#myVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Estilos CSS con colores pastel */
+
+/* Establece los colores pastel para el fondo y el texto */
+ion-content.grafica-content {
+  background-color: #f0f0f0; /* Color de fondo pastel */
+  color: #444; /* Color de texto oscuro */
+}
+
+.grafica-title {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #333; /* Color de título más oscuro */
+}
+
+.grafica-container {
+  width: 80%; /* Ajusta el ancho según sea necesario */
+  max-width: 600px; /* Máximo ancho para mantener la legibilidad */
+  background-color: #fff; /* Color de fondo blanco */
+  border: 1px solid #ddd; /* Borde para un aspecto más profesional */
+  border-radius: 5px;
+  overflow: hidden; /* Evita que el canvas se desborde */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Sombra para resaltar */
+  margin-bottom: 20px; /* Espacio entre las gráficas */
+}
+
+/* Cambia el color de fondo de los canvas */
+.grafica-container .grafica-canvas {
+  background-color: #fff; /* Color de fondo blanco */
+}

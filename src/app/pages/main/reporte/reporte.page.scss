@@ -1,0 +1,42 @@
+/* Estilo para las etiquetas de filtro */
+ion-label {
+    font-weight: bold;
+  }
+  
+  /* Estilo para el título de la página */
+  ion-title {
+    font-size: 1.5em;
+  }
+  
+  /* Estilo para los elementos de la lista */
+  ion-list {
+    margin-top: 20px;
+  }
+  
+  /* Estilo para los elementos de la lista */
+  ion-item {
+    border-radius: 10px;
+    margin-bottom: 10px;
+    padding: 10px;
+    background-color: #f4f4f4;
+  }
+  
+  /* Estilo para los títulos de la lista */
+  h2 {
+    font-size: 1.2em;
+    margin-bottom: 5px;
+  }
+  
+  /* Estilo para los valores de la lista */
+  p {
+    font-size: 1em;
+    margin-top: 5px;
+  }
+  
+  /* Estilo para el total general */
+  .total-general {
+    background-color: #ffcc00; /* Color de fondo amarillo */
+    border-radius: 10px;
+    padding: 10px;
+  }
+  

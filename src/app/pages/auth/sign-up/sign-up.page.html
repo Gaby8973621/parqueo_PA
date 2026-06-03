@@ -1,5 +1,18 @@
-<app-header backButton="/auth" title="Registro"></app-header>
+<app-header backButton="/auth" title="REGISTRATE"></app-header>
 <ion-content>
+  <ion-toolbar>
+    <!-- Centra la imagen -->
+    <ion-title class="ion-text-center">
+        <img src="https://lh3.googleusercontent.com/proxy/7p19TBRVG8DIAqghJ7wQ9T6HTmd-cPnlbyAVrlZjE1Mp32zS3bEy9_2VCD2AzxGIRg9VLkbjigR2HS7J1OD4wQscKGI7GQEQfQ" alt="Logo" height="100">
+    </ion-title>
+</ion-toolbar>
+
+  <div class="video-background">
+    <video autoplay muted loop id="myVideo" preload="auto" playsinline>
+        <source src="/assets/icon/3858833-uhd_3840_2160_24fps.mp4" type="video/mp4">
+        <!-- Ruta corregida-->
+    </video>
+  </div>
 
     <div class="d-flex-center">
         <form [formGroup]="form" class="auth-form" (ngSubmit)="submit()" (keypress.enter)="submit()">
@@ -9,7 +22,7 @@
             <app-custom-input
             autocomplete="name"
             icon="person-outline"
-            [control]="form.controls.name"
+            [control]="form.controls.name" 
             type="text"
             label="Nombre"
             ></app-custom-input>
