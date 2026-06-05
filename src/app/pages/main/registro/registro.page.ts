@@ -6,6 +6,8 @@ import { UtilsService } from 'src/app/services/utils.service';
 import { AddUpdateParqueousuarioComponent } from 'src/app/shared/components/add-update-parqueousuario/add-update-parqueousuario.component';
 import * as QRCode from 'qrcode';
 import { Parqueo } from 'src/app/models/parqueo.model';
+import { Location } from '@angular/common';
+
 
 @Component({
   selector: 'app-registro',
@@ -27,11 +29,15 @@ export class RegistroPage {
 
   utilsSvc = inject(UtilsService);
 
-  constructor(private firestore: AngularFirestore) {
-    this.parqueosCollection = this.firestore.collection<Parqueo>('parqueos');
-    this.parqueosCollection.valueChanges().subscribe(data => {
-      this.usuarios = data;
-    });
+  constructor(private firestore: AngularFirestore, private location: Location) {
+  this.parqueosCollection = this.firestore.collection<Parqueo>('parqueos');
+  this.parqueosCollection.valueChanges().subscribe(data => {
+    this.usuarios = data;
+  });
+}
+
+  regresarInicio() {
+    this.location.back();
   }
 
   generarCodigoQR(usuario: Parqueo) {

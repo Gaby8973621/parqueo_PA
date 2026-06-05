@@ -1,13 +1,12 @@
 <app-header [showMenu]="true" title="REGISTRO"></app-header>
+<div class="back-button-container">
+  <ion-button fill="clear" (click)="regresarInicio()">
+    <ion-icon name="arrow-back-outline"></ion-icon>
+  </ion-button>
+</div>
 
 <ion-content id="main-content" class="ion-padding">
   <h1></h1>
-  <div class="video-background">
-    <video autoplay muted loop id="myVideo" preload="auto" playsinline>
-        <source src="\assets\icon\5972198-uhd_3840_2160_25fps.mp4" type="video/mp4">
-        <!-- Ruta corregida-->
-    </video>
-  </div>
   <ion-menu type="persistent" contentId="main-content">
     <!-- Agrega aquí el contenido del menú desplegable -->
   </ion-menu>
