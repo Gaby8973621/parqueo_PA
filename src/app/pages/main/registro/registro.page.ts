@@ -5,15 +5,7 @@ import 'jspdf-autotable';
 import { UtilsService } from 'src/app/services/utils.service';
 import { AddUpdateParqueousuarioComponent } from 'src/app/shared/components/add-update-parqueousuario/add-update-parqueousuario.component';
 import * as QRCode from 'qrcode';
-
-export interface Parqueo {
-  idCliente: number;
-  nombre: string;
-  codigoIngreso: string;
-  colorAutomovil: string;
-  numeroPlaca: number;
-  seleccionParqueo: string;
-}
+import { Parqueo } from 'src/app/models/parqueo.model';
 
 @Component({
   selector: 'app-registro',

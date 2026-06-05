@@ -1,0 +1,103 @@
+<ion-header>
+  <ion-toolbar color="primary">
+
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/main/home"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>
+      Disponibilidad de Espacios
+    </ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Total -->
+  <ion-card class="card total-card">
+    <ion-card-content>
+
+      <div class="card-content">
+
+        <ion-icon
+          name="business-outline"
+          class="card-icon">
+        </ion-icon>
+
+        <div>
+          <h2>Total de Espacios</h2>
+          <h1>{{ totalEspacios }}</h1>
+        </div>
+
+      </div>
+
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Ocupados -->
+  <ion-card class="card ocupados-card">
+    <ion-card-content>
+
+      <div class="card-content">
+
+        <ion-icon
+          name="car-sport-outline"
+          class="card-icon">
+        </ion-icon>
+
+        <div>
+          <h2>Ocupados</h2>
+          <h1>{{ ocupados }}</h1>
+        </div>
+
+      </div>
+
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Disponibles -->
+  <ion-card class="card disponibles-card">
+    <ion-card-content>
+
+      <div class="card-content">
+
+        <ion-icon
+          name="checkmark-circle-outline"
+          class="card-icon">
+        </ion-icon>
+
+        <div>
+          <h2>Disponibles</h2>
+          <h1>{{ disponibles }}</h1>
+        </div>
+
+      </div>
+
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Porcentaje -->
+  <ion-card class="card porcentaje-card">
+
+    <ion-card-header>
+      <ion-card-title>
+        Ocupación del Parqueo
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <ion-progress-bar
+        [value]="porcentaje / 100">
+      </ion-progress-bar>
+
+      <h2 class="porcentaje-text">
+        {{ porcentaje | number:'1.0-0' }}%
+      </h2>
+
+    </ion-card-content>
+
+  </ion-card>
+
+</ion-content>

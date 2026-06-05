@@ -15,9 +15,11 @@ export class MainPage implements OnInit {
     { title: 'Inicio', url: '/main/home', icon: 'home-outline'},
     { title: 'Registro', url: '/main/registro', icon: 'person-outline'},
     { title: 'Gráfica', url: '/main/grafica', icon: 'analytics-outline'},
+
+    { title: 'Disponibilidad', url: '/main/disponibilidad', icon: 'car-sport-outline' },
+
     { title: 'Información', url: '/main/informacion-uls', icon: 'information-circle-outline'},
     { title: 'Costos', url: '/main/costos', icon: 'cash-outline'},
-    
     { title: 'Entrada', url: '/main/entrada', icon: 'car-sport-outline'},
     { title: 'Salida', url: '/main/salida', icon: 'car-outline'},
     { title: 'Reporte', url: '/main/reporte', icon: 'reader-outline'}
