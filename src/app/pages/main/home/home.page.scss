@@ -1,9 +1,18 @@
 ion-content {
-  --background: none;
-  background-image: url('/assets/img/img2.png');
+  --background: transparent;
+  --ion-background-color: transparent;
+}
+
+ion-content::part(background) {
+  background: transparent;
+}
+
+ion-content::part(scroll) {
+  background-image: url('/assets/img/img2.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+  min-height: 100%;
 }
 
 .images-section {
