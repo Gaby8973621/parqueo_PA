@@ -8,7 +8,7 @@ const routes: Routes = [
     path: '',
     component: MainPage,
     children: [
-      { 
+      {
         path: 'home',
         loadChildren: () =>
           import('./home/home.module').then((m) => m.HomePageModule),
@@ -28,6 +28,12 @@ const routes: Routes = [
       {
         path: 'costos',
         loadChildren: () => import('./costos/costos.module').then( m => m.CostosPageModule)
+      },
+      {
+        path: 'disponibilidad',
+        loadChildren: () =>
+          import('../disponibilidad/disponibilidad.module')
+            .then(m => m.DisponibilidadPageModule)
       },
       {
         path: 'entrada',

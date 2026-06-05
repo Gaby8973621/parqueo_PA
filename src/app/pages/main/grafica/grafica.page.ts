@@ -1,19 +1,24 @@
 import { Component, OnInit } from '@angular/core';
 import { AngularFirestore, AngularFirestoreCollection } from '@angular/fire/compat/firestore';
 import { Chart } from 'chart.js';
-import { Parqueo } from '../registro/registro.page'; // Asegúrate de importar la interfaz Parqueo desde tu componente home
-
+import { Parqueo } from 'src/app/models/parqueo.model';
+import { Location } from '@angular/common';
 @Component({
   selector: 'app-grafica',
   templateUrl: './grafica.page.html',
   styleUrls: ['./grafica.page.scss'],
 })
 export class GraficaPage implements OnInit {
-  usuarios: Parqueo[];
+  usuarios: Parqueo[] = [];
+  // Referencias a las gráficas para poder destruirlas
+  graficaBarras!: Chart;
+  graficaPastel!: Chart;
   parqueosCollection: AngularFirestoreCollection<Parqueo>;
 
-  constructor(private firestore: AngularFirestore) { }
-
+  constructor(
+    private firestore: AngularFirestore,
+    private location: Location
+  ) { }
   ngOnInit() {
     this.parqueosCollection = this.firestore.collection<Parqueo>('parqueos');
     this.parqueosCollection.valueChanges().subscribe(data => {
@@ -24,7 +29,7 @@ export class GraficaPage implements OnInit {
   }
 
   generarGraficaBarras() {
-    const colores = {};
+    const colores: { [key: string]: number } = {};
     this.usuarios.forEach(usuario => {
       if (usuario.colorAutomovil in colores) {
         colores[usuario.colorAutomovil]++;
@@ -36,7 +41,12 @@ export class GraficaPage implements OnInit {
     const canvas: HTMLCanvasElement = document.getElementById('graficaBarras') as HTMLCanvasElement;
     const ctx = canvas.getContext('2d');
 
-    new Chart(ctx, {
+    // Si la gráfica ya existe la eliminamos
+    if (this.graficaBarras) {
+      this.graficaBarras.destroy();
+    }
+
+    this.graficaBarras = new Chart(ctx, {
       type: 'bar',
       data: {
         labels: Object.keys(colores),
@@ -59,7 +69,7 @@ export class GraficaPage implements OnInit {
   }
 
   generarGraficaPastel() {
-    const tiposParqueo = {};
+    const tiposParqueo: { [key: string]: number } = {};
     this.usuarios.forEach(usuario => {
       if (usuario.seleccionParqueo in tiposParqueo) {
         tiposParqueo[usuario.seleccionParqueo]++;
@@ -71,7 +81,11 @@ export class GraficaPage implements OnInit {
     const canvas: HTMLCanvasElement = document.getElementById('graficaPastel') as HTMLCanvasElement;
     const ctx = canvas.getContext('2d');
 
-    new Chart(ctx, {
+    if (this.graficaPastel) {
+      this.graficaPastel.destroy();
+    }
+
+    this.graficaPastel = new Chart(ctx, {
       type: 'pie',
       data: {
         labels: Object.keys(tiposParqueo),
@@ -94,5 +108,9 @@ export class GraficaPage implements OnInit {
         maintainAspectRatio: false // Esto evita que la gráfica se vea aplastada
       }
     });
+  }
+    // Regresa a la página anterior
+  volver() {
+    this.location.back();
   }
 }

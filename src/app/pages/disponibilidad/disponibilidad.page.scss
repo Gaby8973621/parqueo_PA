@@ -1,0 +1,58 @@
+ion-content {
+  --background: none;
+  background-image: url('/assets/img/img1.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* CONTENEDOR PARA CENTRAR */
+ion-content {
+  display: flex;
+  justify-content: center;
+}
+
+/* CARD MÁS BONITAS Y CENTRADAS */
+ion-card.card {
+  width: 92%;
+  max-width: 540px;
+  margin: 12px auto;
+  border-radius: 18px;
+}
+
+/*  CONTENIDO INTERNO */
+.card-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ICONO */
+.card-icon {
+  font-size: 55px;
+}
+
+/* TEXTO */
+.card h1 {
+  font-size: 32px;
+  font-weight: bold;
+  margin: 5px 0;
+}
+
+.card h2 {
+  font-size: 16px;
+  margin: 0;
+}
+
+/* PORCENTAJE */
+.porcentaje-text {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+ion-progress-bar {
+  height: 14px;
+  border-radius: 10px;
+}
